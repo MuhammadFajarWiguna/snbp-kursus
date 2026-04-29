@@ -1,13 +1,17 @@
 import { useState } from "react";
 import "./Login.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import axiosInstance from "../../utils/AxiosIntance";
 import { jwtDecode } from "jwt-decode";
 import Swal from "sweetalert2";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordKonfir, setPasswordKonfir] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordKonfir, setShowPasswordKonfir] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -79,14 +83,59 @@ const Login = () => {
 
           <div className="login-field">
             <label>Password</label>
-            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Masukkan Password" />
+            <div className="password-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Masukkan Password"
+              />
+              <button
+                type="button"
+                className="toggle-password"
+                onClick={() => setShowPassword((prev) => !prev)}
+                tabIndex={-1}
+                aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+              >
+                {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+              </button>
+            </div>
           </div>
 
+          <div className="login-field">
+            <label>Konfirmasi password</label>
+            <div className="password-wrapper">
+              <input
+                type={showPasswordKonfir ? "text" : "password"}
+                required
+                value={passwordKonfir}
+                onChange={(e) => setPasswordKonfir(e.target.value)}
+                placeholder="Konfirmasi Password"
+              />
+              <button
+                type="button"
+                className="toggle-password"
+                onClick={() => setShowPasswordKonfir((prev) => !prev)}
+                tabIndex={-1}
+                aria-label={showPasswordKonfir ? "Sembunyikan konfirmasi password" : "Tampilkan konfirmasi password"}
+              >
+                {showPasswordKonfir ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
+              </button>
+            </div>
+          </div>
           <button type="submit" className="btn-login">
             Masuk
           </button>
 
-          <span className="google-login-text">Atau login dengan Google</span>
+
+
+          <p className="mt-4 text-center">
+            Belum punya akun?{" "}
+            <Link to="/register" className="text-blue-500 hover:underline">
+              Daftar Sekarang
+            </Link>
+          </p>
         </form>
       </div>
     </div>

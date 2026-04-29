@@ -40,7 +40,7 @@ import axiosInstance from "../../utils/AxiosIntance";
           },
         },
       );
-      alert("Siswa berhasil ditambahkan");
+      alert("Mentor berhasil ditambahkan");
       navigate(-1);
     } catch (error) {
       console.log(error?.response);

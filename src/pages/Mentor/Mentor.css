@@ -13,19 +13,7 @@
   color: #333;
 }
 
-.btn-add {
-  background: #007bff;
-  color: white;
-  padding: 10px 16px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s ease;
-}
 
-.btn-add:hover {
-  background: #0056b3;
-}
 
 /* TABLE WRAPPER */
 .table-wrapper {
@@ -43,7 +31,6 @@
 }
 
 .kursus-table thead {
-  background: #007bff;
   color: white;
 }
 
@@ -97,31 +84,9 @@
 }
 
 /* PAGINATION */
-.pagination {
-  margin-top: 20px;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
 
-.pagination button {
-  padding: 8px 14px;
-  border: 1px solid #ddd;
-  background: white;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: 0.3s;
-}
 
-.pagination button:hover:not(:disabled) {
-  background: #007bff;
-  color: white;
-}
 
-.pagination button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
@@ -131,10 +96,6 @@
     align-items: flex-start !important;
   }
 
-  .btn-add {
-    width: 100%;
-    text-align: center;
-  }
 
   .kursus-table th,
   .kursus-table td {

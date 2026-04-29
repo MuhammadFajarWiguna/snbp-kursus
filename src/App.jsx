@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import Landing from "./pages/LandingPage/Landing";
 import MyNavbar from "./components/MyNavbar/MyNavbar";
@@ -21,23 +21,39 @@ import EditMentor from "./pages/Mentor/EditMentor";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import Detail from "./pages/Detail/Detail";
+import Register from "./pages/Register/Register";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
+import Pendaftaran from "./pages/Pendaftar/Pendaftar";
+import AddPendaftaran from "./pages/Pendaftar/AddPendaftar";
+import EditPendaftaran from "./pages/Pendaftar/EditPendaftar";
 
 const App = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      easing: "ease-in-out",
+      once: true,
+    });
+  }, []);
+
   return (
     <>
       <DashboardProvider>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/about" element={<About />} />
-            <Route
-              path="kursus/:id"
-              element={
-                <ProtectedRoute allowedRoles={["admin", "mentor", "siswa"]}>
-                  <Detail />
-                </ProtectedRoute>
-              }
-            />
+          <Route
+            path="kursus/:id"
+            element={
+              <ProtectedRoute allowedRoles={["admin", "mentor", "siswa"]}>
+                <Detail />
+              </ProtectedRoute>
+            }
+          />
 
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Dashboard />} />
@@ -51,9 +67,7 @@ const App = () => {
               }
             />
 
-           
             <Route
-            
               path="kursus/add"
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
@@ -119,11 +133,35 @@ const App = () => {
                 </ProtectedRoute>
               }
             />
+            <Route
+              path="pendaftaran"
+              element={
+                <ProtectedRoute allowedRoles={["admin", "siswa"]}>
+                  <Pendaftaran />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="pendaftaran/add"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <AddPendaftaran />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="pendaftaran/edit/:id"
+              element={
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <EditPendaftaran />
+                </ProtectedRoute>
+              }
+            />
           </Route>
 
           <Route path="*" element={<h2>Halaman Tidak Ditemukan</h2>} />
         </Routes>
-      </DashboardProvider>
+      </DashboardProvider >
     </>
   );
 };

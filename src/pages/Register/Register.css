@@ -1,0 +1,373 @@
+/* ===================================
+   REGISTER PAGE - BLUE STYLE LIKE IMAGE
+=================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", "Inter", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #31b7e9 0%, #2563eb 100%);
+  overflow-x: hidden;
+}
+
+/* =========================
+   PAGE
+========================= */
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+/* =========================
+   CARD WRAPPER
+========================= */
+.register-card {
+  width: 100%;
+  max-width: 850px;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+/* =========================
+   LEFT SIDE
+========================= */
+.register-logo {
+  position: relative;
+  background: linear-gradient(135deg, #1ea7e8 0%, #2563eb 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px;
+  color: white;
+  overflow: hidden;
+}
+
+/* bubble atas */
+.register-logo::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  top: -50px;
+  right: -40px;
+}
+
+/* bubble bawah */
+.register-logo::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  bottom: -30px;
+  left: -30px;
+}
+
+.register-logo h2 {
+  position: relative;
+  z-index: 2;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.register-logo p {
+  position: relative;
+  z-index: 2;
+  font-size: 20px;
+  color: rgba(255,255,255,0.88);
+}
+
+/* =========================
+   RIGHT SIDE FORM
+========================= */
+.register-form {
+  background: #f8fafc;
+  padding: 55px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.register-form h3 {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 32px;
+}
+
+/* =========================
+   FIELD
+========================= */
+.register-field {
+  margin-bottom: 18px;
+}
+
+.register-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.register-field input, .register-field select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #dbeafe;
+  background: white;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.register-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+.register-field input:focus, .register-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
+  transform: translateY(-1px);
+}
+
+.register-field input::placeholder {
+  color: #94a3b8;
+}
+
+/* Password wrapper dengan icon mata */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 48px; /* ruang untuk icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 20px;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.toggle-password:hover {
+  color: #2563eb;
+}
+
+.toggle-password:focus {
+  outline: none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn-register {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #31b7e9, #2563eb);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 12px 24px rgba(37,99,235,0.18);
+}
+
+.btn-register:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 30px rgba(37,99,235,0.24);
+}
+
+.btn-register:active {
+  transform: scale(0.98);
+}
+
+/* =========================
+   LOGIN LINK
+========================= */
+.mt-4 {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-blue-500 {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.text-blue-500:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .register-card {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .register-logo {
+    min-height: 220px;
+    text-align: center;
+    align-items: center;
+    padding: 35px;
+  }
+
+  .register-logo h2 {
+    font-size: 36px;
+  }
+
+  .register-logo p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .register-form {
+    padding: 35px 22px;
+  }
+
+  .register-form h3 {
+    font-size: 28px;
+  }
+
+  .register-field input {
+    padding: 13px;
+  }
+}
+
+/* ===================================
+   FIX AGAR TIDAK TERLALU FULL LAYAR
+   Tambahkan / replace bagian ini
+=================================== */
+
+/* Background tetap full */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #31b7e9 0%, #2563eb 100%);
+}
+
+/* Page kasih ruang atas bawah */
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px; /* tambah space */
+}
+
+/* Card dibuat lebih kecil & elegan */
+.register-card {
+  width: 100%;
+  max-width: 760px;   /* sebelumnya 850px */
+  min-height: auto;   /* hapus full tinggi */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* kiri */
+.register-logo {
+  padding: 45px;
+}
+
+/* kanan */
+.register-form {
+  padding: 42px 34px;
+}
+
+/* title kiri */
+.register-logo h2 {
+  font-size: 42px;
+}
+
+/* title kanan */
+.register-form h3 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+/* input */
+.register-field input {
+  padding: 13px 14px;
+}
+
+/* button */
+.btn-register {
+  padding: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .register-card {
+    max-width: 480px;
+    grid-template-columns: 1fr;
+  }
+
+  .register-logo {
+    min-height: 180px;
+    padding: 30px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .register-logo h2 {
+    font-size: 32px;
+  }
+
+  .register-form {
+    padding: 30px 22px;
+  }
+}

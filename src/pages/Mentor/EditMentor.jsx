@@ -31,7 +31,7 @@ const EditMentor = () => {
         setAlamat(data.alamat);
         setNoHp(data.no_hp);
         setRole(data.role);
-        setPreview(`https://hakam.petik.or.id/uploads/${data.profile}`);
+        setPreview(`https://fajar.petik.or.id/uploads/${data.profile}`);
       } catch (error) {
         console.log(error?.response);
       }

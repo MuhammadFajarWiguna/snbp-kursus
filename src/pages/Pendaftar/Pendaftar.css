@@ -1,0 +1,106 @@
+/* ===============================
+   PENDAFTAR PAGE STYLES
+================================= */
+
+.kursus-page, .users-page {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 16px;
+  min-height: calc(100vh - 100px);
+}
+
+.kategori-header, .users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.kategori-header h3, .users-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* BUTTONS */
+
+
+.btn-delete {
+  background: #fff;
+  color: #ef4444;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid #fee2e2;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+
+/* TABLE STYLES */
+
+
+
+
+
+
+/* STATUS BADGES */
+
+
+
+
+/* FORM STYLES */
+.form-wrapper {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  max-width: 600px;
+  border: 1px solid #f1f5f9;
+}
+
+.form-grup {
+  margin-bottom: 20px;
+}
+
+.form-grup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.form-grup input, .form-grup select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #fcfdfe;
+}
+
+.form-grup input:focus, .form-grup select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #fff;
+}
+
+/* PAGINATION */
+
+
+
+
+/* ACTION BUTTONS IN TABLE */
+
+
+
+@media (max-width: 768px) {
+}

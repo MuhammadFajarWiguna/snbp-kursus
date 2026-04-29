@@ -123,6 +123,42 @@
   box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.18);
 }
 
+/* Password wrapper dengan icon mata */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 48px; /* ruang untuk icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 20px;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.toggle-password:hover {
+  color: #2563eb;
+}
+
+.toggle-password:focus {
+  outline: none;
+}
+
 /* Tombol */
 .btn-login {
   margin-top: 10px;

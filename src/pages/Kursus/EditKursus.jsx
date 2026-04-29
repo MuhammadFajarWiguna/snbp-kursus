@@ -33,7 +33,7 @@ const EditKursus = () => {
         setStatus(data.status);
         setTglMulai(data.tgl_mulai.split(" ")[0]);
         setTglSelesai(data.tgl_selesai.split(" ")[0]);
-        setPreview(`https://hakam.petik.or.id/uploads/${data.thumbnail}`);
+        setPreview(`https://fajar.petik.or.id/uploads/${data.thumbnail}`);
 
         
       } catch (error) {

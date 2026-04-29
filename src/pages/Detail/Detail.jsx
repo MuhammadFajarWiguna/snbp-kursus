@@ -81,13 +81,6 @@ const Detail = () => {
               <h4>Tentang Kursus Ini:</h4>
               <p style={{ lineHeight: "1.6", color: "#555" }}>{course.deskripsi}</p>
             </div>
-
-            <div style={{ display: "flex", gap: "15px" }}>
-              <button onClick={handleBuy} style={{ flex: 1, padding: "15px", backgroundColor: "#27ae60", color: "white", border: "none", borderRadius: "10px", fontWeight: "bold", cursor: "pointer", fontSize: "1rem" }}>
-                Beli Sekarang
-              </button>
-              <button style={{ flex: 1, padding: "15px", backgroundColor: "white", color: "#007bff", border: "2px solid #007bff", borderRadius: "10px", fontWeight: "bold", cursor: "pointer" }}>Simpan ke Wishlist</button>
-            </div>
           </div>
         </div>
 

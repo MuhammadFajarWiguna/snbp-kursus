@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import axiosInstance from "../../utils/AxiosIntance";
+import { FaEdit, FaPlus, FaTrash } from "react-icons/fa";
 import "./Kursus.css";
 
 const Kursus = () => {
@@ -10,8 +11,18 @@ const Kursus = () => {
   const [kursus, setKursus] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [role, setRole] = useState("");
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const decoded = JSON.parse(atob(token.split(".")[1])); // Simple base64 decode if jwt-decode not imported
+        setRole(decoded.role);
+      } catch (e) {
+        console.error("Error decoding token", e);
+      }
+    }
     getKursus();
   }, []);
 
@@ -58,13 +69,15 @@ const Kursus = () => {
     <div className="kursus-page">
       <div className="kategori-header" style={{ display: "flex", justifyContent: "space-between", marginBottom: "15px" }}>
         <h3>Daftar Kursus</h3>
-        <NavLink to="/dashboard/kursus/add" className="btn-add">
-          Tambah Kursus
-        </NavLink>
+        {role !== "siswa" && (
+          <NavLink to="/dashboard/kursus/add" className="btn-add">
+            <FaPlus /> Tambah Kursus
+          </NavLink>
+        )}
       </div>
 
       <div className="table-wrapper">
-        <table className="kursus-table" border={1} style={{ width: "100%", borderCollapse: "collapse" }}>
+        <table className="kursus-table"  style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
               <th>No</th>
@@ -76,7 +89,7 @@ const Kursus = () => {
               <th>Tanggal Mulai</th>
               <th>Tanggal Selesai</th>
               <th>Thumbnail</th>
-              <th>Aksi</th>
+              {role !== "siswa" && <th>Aksi</th>}
             </tr>
           </thead>
           <tbody>
@@ -100,7 +113,7 @@ const Kursus = () => {
                   <td>
                     {item.thumbnail ? (
                       <img
-                        src={`https://hakam.petik.or.id/uploads/${item.thumbnail}`}
+                        src={`https://fajar.petik.or.id/uploads/${item.thumbnail}`}
                         alt={item.nama_kursus}
                         width={120}
                         style={{ borderRadius: "5px", objectFit: "cover" }}
@@ -112,10 +125,16 @@ const Kursus = () => {
                       <span>Tidak ada gambar</span>
                     )}
                   </td>
-                  <td>
-                    <button onClick={() => handleEdit(item.id)}>Edit</button>
-                    <button onClick={() => handleDelete(item.id)}>Delete</button>
-                  </td>
+                  {role !== "siswa" && (
+                    <td className="action-cell">
+                      <button className="btn-action edit" onClick={() => handleEdit(item.id)}>
+                        <FaEdit />
+                      </button>
+                      <button className="btn-action delete" onClick={() => handleDelete(item.id)}>
+                        <FaTrash />
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))
             ) : (
@@ -131,13 +150,17 @@ const Kursus = () => {
 
       {/* PAGINATION */}
       {totalPage > 1 && (
-        <div className="pagination" style={{ marginTop: "15px", display: "flex", gap: "5px" }}>
+      <div className="pagination">
           <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>
             &laquo; Prev
           </button>
 
           {Array.from({ length: totalPage }).map((_, i) => (
-            <button key={i} onClick={() => setCurrentPage(i + 1)} style={{ backgroundColor: currentPage === i + 1 ? "#007bff" : "white", color: currentPage === i + 1 ? "white" : "black" }}>
+            <button
+              key={i}
+              onClick={() => setCurrentPage(i + 1)}
+              className={currentPage === i + 1 ? "active" : ""}
+            >
               {i + 1}
             </button>
           ))}

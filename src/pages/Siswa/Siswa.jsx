@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import axiosInstance from "../../utils/AxiosIntance";
+import { FaEdit, FaPlus, FaTrash } from "react-icons/fa";
 import "./Siswa.css";
 
 const Siswa = () => {
@@ -10,8 +11,18 @@ const Siswa = () => {
   const [siswa, setSiswa] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [role, setRole] = useState("");
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const decoded = JSON.parse(atob(token.split(".")[1]));
+        setRole(decoded.role);
+      } catch (e) {
+        console.error("Error decoding token", e);
+      }
+    }
     getSiswa();
   }, []);
 
@@ -61,13 +72,15 @@ const Siswa = () => {
     <div className="kursus-page">
       <div className="kategori-header" style={{ display: "flex", justifyContent: "space-between", marginBottom: "15px" }}>
         <h3>Daftar Siswa</h3>
-        <NavLink to="/dashboard/siswa/add" className="btn-add">
-          Tambah Siswa
-        </NavLink>
+        {role !== "siswa" && (
+          <NavLink to="/dashboard/siswa/add" className="btn-add">
+            <FaPlus /> Tambah Siswa
+          </NavLink>
+        )}
       </div>
 
       <div className="table-wrapper">
-        <table className="kursus-table" border={1} style={{ width: "100%", borderCollapse: "collapse" }}>
+        <table className="kursus-table"  style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
               <th>No</th>
@@ -77,7 +90,7 @@ const Siswa = () => {
               <th>No Hp</th>
               <th>Profile</th>
               <th>Status</th>
-              <th>Aksi</th>
+              {role !== "siswa" && <th>Aksi</th>}
               
             </tr>
           </thead>
@@ -99,7 +112,7 @@ const Siswa = () => {
                   <td>
                     {item.profile ? (
                       <img
-                        src={`https://hakam.petik.or.id/uploads/${item.profile}`}
+                        src={`https://fajar.petik.or.id/uploads/${item.profile}`}
                         alt={item.nama_kursus}
                         width={120}
                         style={{ borderRadius: "5px", objectFit: "cover" }}
@@ -112,10 +125,16 @@ const Siswa = () => {
                     )}
                   </td>
                     <td>{item.role}</td>
-                  <td>
-                    <button onClick={() => handleEdit(item.id)}>Edit</button>
-                    <button onClick={() => handleDelete(item.id)}>Delete</button>
-                  </td>
+                  {role !== "siswa" && (
+                    <td className="action-cell">
+                      <button className="btn-action edit" onClick={() => handleEdit(item.id)}>
+                        <FaEdit />
+                      </button>
+                      <button className="btn-action delete" onClick={() => handleDelete(item.id)}>
+                        <FaTrash />
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))
             ) : (
@@ -131,13 +150,17 @@ const Siswa = () => {
 
       {/* PAGINATION */}
       {totalPage > 1 && (
-        <div className="pagination" style={{ marginTop: "15px", display: "flex", gap: "5px" }}>
+      <div className="pagination">
           <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>
             &laquo; Prev
           </button>
 
           {Array.from({ length: totalPage }).map((_, i) => (
-            <button key={i} onClick={() => setCurrentPage(i + 1)} style={{ backgroundColor: currentPage === i + 1 ? "#007bff" : "white", color: currentPage === i + 1 ? "white" : "black" }}>
+            <button
+              key={i}
+              onClick={() => setCurrentPage(i + 1)}
+              className={currentPage === i + 1 ? "active" : ""}
+            >
               {i + 1}
             </button>
           ))}

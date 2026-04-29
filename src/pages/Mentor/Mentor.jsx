@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import axiosInstance from "../../utils/AxiosIntance";
+import { FaEdit, FaPlus, FaTrash } from "react-icons/fa";
 import "./Mentor.css";
 
 const Mentor = () => {
@@ -10,8 +11,18 @@ const Mentor = () => {
   const [mentor, setMentor] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [role, setRole] = useState("");
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const decoded = JSON.parse(atob(token.split(".")[1]));
+        setRole(decoded.role);
+      } catch (e) {
+        console.error("Error decoding token", e);
+      }
+    }
     getMentor();
   }, []);
 
@@ -23,7 +34,7 @@ const Mentor = () => {
       const allUser = result.data.data || [];
       const OnlyMentor = allUser.filter((user) => user.role === "mentor");
       setMentor(OnlyMentor);
-      
+
     } catch (error) {
       console.error("Gagal mengambil data Mentor", error);
     } finally {
@@ -46,7 +57,7 @@ const Mentor = () => {
     try {
       await axiosInstance.delete(`/api/users/delete/${id}`);
       alert("Berhasil dihapus");
-      getMentor(); 
+      getMentor();
     } catch (error) {
       console.log("Gagal hapus:", error?.response);
     }
@@ -57,74 +68,56 @@ const Mentor = () => {
   };
 
   return (
-    <div className="kursus-page">
-      <div className="kategori-header" style={{ display: "flex", justifyContent: "space-between", marginBottom: "15px" }}>
-        <h3>Daftar Mentor</h3>
-        <NavLink to="/dashboard/mentor/add" className="btn-add">
-          Tambah Mentor
-        </NavLink>
+    <div className="mentor-dashboard-page">
+      <div className="kategori-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "30px" }}>
+        <h3 style={{ fontSize: "24px", color: "#1e293b", fontWeight: "700" }}>Manajemen Mentor</h3>
+        {role !== "siswa" && (
+          <NavLink to="/dashboard/mentor/add" className="btn-add">
+            <FaPlus /> Tambah Mentor
+          </NavLink>
+        )}
       </div>
 
-      <div className="table-wrapper">
-        <table className="kursus-table" border={1} style={{ width: "100%", borderCollapse: "collapse" }}>
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama Mentor</th>
-              <th>Email</th>
-              <th>Alamat</th>
-              <th>No Hp</th>
-              <th>Profile</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr>
-                <td colSpan="5" style={{ textAlign: "center" }}>
-                  Memuat data...
-                </td>
-              </tr>
-            ) : paginatedData.length > 0 ? (
-              paginatedData.map((item, index) => (
-                <tr key={item.id}>
-                  <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
-                  <td>{item.nama_user}</td>
-                  <td>{item.email}</td>
-                  <td>{item.alamat}</td>
-                  <td>{item.no_hp}</td>
-                  <td>
-                    {item.profile ? (
-                      <img
-                        src={`https://hakam.petik.or.id/uploads/${item.profile}`}
-                        alt={item.nama_user}
-                        width={120}
-                        style={{ borderRadius: "5px", objectFit: "cover" }}
-                        onError={(e) => {
-                          e.target.src = "https://via.placeholder.com/120x80?text=No+Image";
-                        }}
-                      />
-                    ) : (
-                      <span>Tidak ada gambar</span>
-                    )}
-                  </td>
-                  <td>{item.role}</td>
-                  <td>
-                    <button onClick={() => handleEdit(item.id)}>Edit</button>
-                    <button onClick={() => handleDelete(item.id)}>Delete</button>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr>
-                <td colSpan="5" style={{ textAlign: "center" }}>
-                  Data tidak ditemukan
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+      <div className="mentor-card-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "25px" }}>
+        {loading ? (
+          <div style={{ textAlign: "center", gridColumn: "1 / -1", padding: "50px" }}>Memuat data...</div>
+        ) : paginatedData.length > 0 ? (
+          paginatedData.map((item) => (
+            <div key={item.id} className="mentor-dashboard-card" style={{ background: "white", padding: "20px", borderRadius: "16px", boxShadow: "0 4px 20px rgba(0,0,0,0.05)", border: "1px solid #f1f5f9", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div className="mentor-card-image" style={{ width: "90px", height: "90px", borderRadius: "50%", overflow: "hidden", marginBottom: "15px", border: "3px solid #dbeafe" }}>
+                <img
+                  src={item.profile ? `https://fajar.petik.or.id/uploads/${item.profile}` : "https://via.placeholder.com/90?text=Mentor"}
+                  alt={item.nama_user}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  onError={(e) => { e.target.src = "https://via.placeholder.com/90?text=Mentor"; }}
+                />
+              </div>
+
+              <div className="mentor-card-details" style={{ textAlign: "center", width: "100%" }}>
+                <h4 style={{ fontSize: "18px", color: "#1e293b", marginBottom: "5px" }}>{item.nama_user}</h4>
+                <p style={{ fontSize: "14px", color: "#64748b", marginBottom: "15px" }}>{item.email}</p>
+
+                <div style={{ textAlign: "left", background: "#f8fafc", padding: "12px", borderRadius: "12px", marginBottom: "20px" }}>
+                  <p style={{ fontSize: "13px", color: "#64748b", marginBottom: "4px" }}><strong> HP:</strong> {item.no_hp || "-"}</p>
+                  <p style={{ fontSize: "13px", color: "#64748b" }}><strong> Alamat:</strong> {item.alamat || "-"}</p>
+                </div>
+
+                {role !== "siswa" && (
+                  <div className="mentor-card-actions" style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
+                    <button className="btn-action edit" onClick={() => handleEdit(item.id)} title="Edit">
+                      <FaEdit />
+                    </button>
+                    <button className="btn-action delete" onClick={() => handleDelete(item.id)} title="Hapus">
+                      <FaTrash />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        ) : (
+          <div style={{ textAlign: "center", gridColumn: "1 / -1", padding: "50px" }}>Data tidak ditemukan</div>
+        )}
       </div>
 
       {/* PAGINATION */}
@@ -135,7 +128,11 @@ const Mentor = () => {
           </button>
 
           {Array.from({ length: totalPage }).map((_, i) => (
-            <button key={i} onClick={() => setCurrentPage(i + 1)} style={{ backgroundColor: currentPage === i + 1 ? "#007bff" : "white", color: currentPage === i + 1 ? "white" : "black" }}>
+            <button
+              key={i}
+              onClick={() => setCurrentPage(i + 1)}
+              className={currentPage === i + 1 ? "active" : ""}
+            >
               {i + 1}
             </button>
           ))}

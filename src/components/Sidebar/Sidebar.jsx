@@ -1,6 +1,6 @@
 import React from "react";
 import "./Sidebar.css";
-import { FaBook, FaChalkboardTeacher, FaTachometerAlt, FaUsers } from "react-icons/fa";
+import { FaBook, FaChalkboardTeacher, FaClipboardList, FaTachometerAlt, FaUsers } from "react-icons/fa";
 import logoImg from "../../assets/logo2.png";
 import { NavLink } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
@@ -17,6 +17,7 @@ const Sidebar = () => {
     { to: "/dashboard/kursus", label: "Kursus", icon: <FaBook /> },
     { to: "/dashboard/siswa", label: "Siswa", icon: <FaUsers /> },
     { to: "/dashboard/mentor", label: "Mentor", icon: <FaChalkboardTeacher /> },
+    { to: "/dashboard/pendaftaran", label: "Pendaftaran", icon: <FaClipboardList /> },
   ];
 
   const menuSiswa = [
@@ -29,15 +30,16 @@ const Sidebar = () => {
     { to: "/dashboard", label: "Dashboard", icon: <FaTachometerAlt /> },
     { to: "/dashboard/kursus", label: "Kursus", icon: <FaBook /> },
     { to: "/dashboard/siswa", label: "Siswa", icon: <FaUsers /> },
+    { to: "/dashboard/pendaftaran", label: "Pendaftaran", icon: <FaClipboardList /> },
   ];
 
   let menuList;
   if (role === "admin") {
-    menuList = menuAdmin; 
+    menuList = menuAdmin;
   } else if (role === "mentor") {
-    menuList = menuMentor; 
+    menuList = menuMentor;
   } else {
-    menuList = menuSiswa; 
+    menuList = menuSiswa;
   }
 
   return (
@@ -53,7 +55,7 @@ const Sidebar = () => {
       {/* Menu */}
       <div className="sidebar-menu">
         {menuList.map((menu, index) => (
-          <NavLink key={index} to={menu.to} className={({ isActive }) => (isActive ? "menu-item-active" : "menu-item")}   end>
+          <NavLink key={index} to={menu.to} className={({ isActive }) => (isActive ? "menu-item-active" : "menu-item")} end>
             {menu.icon}
             <span>{menu.label}</span>
           </NavLink>

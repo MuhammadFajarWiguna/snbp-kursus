@@ -5,11 +5,11 @@ const About = () => {
 
   const navigate = useNavigate()
   const handleBack = () => {
-    navigate("/")
+    navigate(-1)
   }
   return (
     <div className="about">
-      <button className="back-btn" onClick={handleBack}> ← Kembali ke Halaman Utama</button>
+      <button className="back-btn" onClick={handleBack}>Kembali</button>
       <h1 className="about-title">Tentang HiFive Kursus</h1>
 
       <section className="about-section">
